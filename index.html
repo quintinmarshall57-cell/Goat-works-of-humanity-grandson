@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Goat Work of Humanity</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+ --border:#e5e5e5;
+ --gray:#777;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ background:#fff;
+ color:#111;
+}
+header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:18px 40px;
+ border-bottom:1px solid var(--border);
+}
+.brand{
+ font-weight:600;
+ letter-spacing:2px;
+ text-transform:uppercase;
+}
+nav a{
+ margin-left:24px;
+ text-decoration:none;
+ color:#111;
+ font-size:14px;
+}
+.hero{
+ text-align:center;
+ padding:90px 20px 70px;
+}
+.hero h1{
+ font-size:44px;
+ margin:0 0 10px;
+}
+.hero p{
+ color:var(--gray);
+ font-size:16px;
+}
+.products{
+ max-width:1200px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+ gap:32px;
+ padding:40px 20px 80px;
+}
+.card{
+ border:1px solid var(--border);
+ transition:0.2s;
+}
+.card:hover{box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.card img{
+ width:100%;
+ height:340px;
+ object-fit:cover;
+ background:#f5f5f5;
+}
+.card .info{
+ padding:16px;
+}
+.card h3{
+ font-size:15px;
+ margin:0 0 6px;
+}
+.card span{
+ font-size:14px;
+}
+.card button{
+ margin-top:12px;
+ width:100%;
+ padding:12px;
+ background:#000;
+ color:#fff;
+ border:none;
+ cursor:pointer;
+ text-transform:uppercase;
+ letter-spacing:1px;
+}
+.admin{
+ display:none;
+ max-width:900px;
+ margin:40px auto;
+ padding:30px;
+ border:1px solid var(--border);
+ background:#fafafa;
+}
+.admin input{
+ width:100%;
+ padding:10px;
+ margin-bottom:10px;
+}
+.admin h2{margin-top:0}
+footer{
+ text-align:center;
+ padding:30px;
+ border-top:1px solid var(--border);
+ color:var(--gray);
+ font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="brand" id="brandName">Goat Work of Humanity</div>
+ <nav>
+  <a href="#">Shop</a>
+  <a href="#">Lookbook</a>
+  <a href="#" onclick="openAdmin()">Admin</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1 id="heroTitle">Goat Work of Humanity</h1>
+ <p id="heroTag">Streetwear built on purpose, culture, and humanity.</p>
+</section>
+
+<section class="products" id="products"></section>
+
+<section class="admin" id="admin">
+ <h2>ADMIN DASHBOARD</h2>
+ <p><b>Admin password:</b> <code>goat123</code></p>
+
+ <h3>Edit Brand / Hero</h3>
+ <input id="brandInput" placeholder="Brand name">
+ <input id="heroInput" placeholder="Hero tagline">
+ <button onclick="updateBrand()">Update Text</button>
+
+ <h3>Add Product</h3>
+ <input id="pname" placeholder="Product name">
+ <input id="pprice" placeholder="Price">
+ <input id="pimage" placeholder="Image URL">
+ <button onclick="addProduct()">Add Product</button>
+</section>
+
+<footer>
+ © 2025 Goat Work of Humanity
+</footer>
+
+<script>
+const ADMIN_PASSWORD="goat123";
+
+let products=[
+ {name:"Statement Tee",price:45,image:"https://via.placeholder.com/600x800"},
+ {name:"Purpose Hoodie",price:90,image:"https://via.placeholder.com/600x800"}
+];
+
+function render(){
+ const el=document.getElementById("products");
+ el.innerHTML="";
+ products.forEach(p=>{
+  el.innerHTML+=`
+   <div class="card">
+    <img src="${p.image}">
+    <div class="info">
+     <h3>${p.name}</h3>
+     <span>$${p.price}</span>
+     <button onclick="pay()">Pay with Cash App</button>
+    </div>
+   </div>`;
+ });
+}
+
+function pay(){
+ window.location.href="https://cash.app/$givememoneyeveryday";
+}
+
+function addProduct(){
+ products.push({
+  name:pname.value,
+  price:pprice.value,
+  image:pimage.value
+ });
+ render();
+}
+
+function updateBrand(){
+ document.getElementById("brandName").innerText=brandInput.value;
+ document.getElementById("heroTitle").innerText=brandInput.value;
+ document.getElementById("heroTag").innerText=heroInput.value;
+}
+
+function openAdmin(){
+ const p=prompt("Admin password");
+ if(p===ADMIN_PASSWORD){
+  document.getElementById("admin").style.display="block";
+  window.scrollTo(0,document.body.scrollHeight);
+ } else {
+  alert("Wrong password");
+ }
+}
+
+render();
+</script>
+
+</body>
+</html>
